@@ -3,14 +3,14 @@
 - don't add '-' in the patient name because the XML cannot read it and gibberish characters are generate which leads to the XML being impossible to open --> no  CT SeriesInstnaceUID can be read --> no matching between the segmentation and source CT images
 
 **Rewrite the following DICOM Tags:**
-**1. PatientName **
-**1. PatientID**
-**1. PatientBirthDate**
-**1. InstitutionName **
-**1. InstitutionAddress **
+1. **PatientName**
+1. **PatientID**
+1. **PatientBirthDate**
+1. **InstitutionName**
+1. **InstitutionAddress**
 
 **Code**
-'# rootdir is the patient folder that we want anonymized'
+`# rootdir is the patient folder that we want anonymized`
    `for subdir, dirs, files in os.walk(rootdir):
         for file in sorted(files):  # sort files by date of creation
             DcmFilePathName = os.path.join(subdir, file)
@@ -27,7 +27,7 @@
             dataset.InstitutionAddress = "None"
             dataset.save_as(dcm_file)`
 
-**Example **
+**Example**
 
 - PatientID : "B01"
 - PatientName: "MAVB01"
